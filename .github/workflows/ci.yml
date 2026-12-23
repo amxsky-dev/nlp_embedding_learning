@@ -32,4 +32,4 @@ jobs:
         run: python -m compileall -q rag app.py
 
       - name: 运行 rag 单元测试
-        run: pytest tests -q --ignore=tests/test_app_helpers.py --ignore=tests/test_app_smoke.py
+        run: python -m pytest tests -q --ignore=tests/test_app_helpers.py --ignore=tests/test_app_smoke.py
