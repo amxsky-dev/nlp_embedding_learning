@@ -2,6 +2,12 @@
 
 中文 RAG（Retrieval-Augmented Generation，检索增强生成）项目。`rag/` 包用纯 Python 实现文档分块、向量化、查询改写、检索、融合、重排、生成、引用校验与评测；`app.py` 把这些环节展示在 Streamlit 界面上，分数、Prompt 与引用均可展开查看。项目同时保留原有的双塔 Embedding 训练、PCA 降维可视化与 LCQMC 向量检索实验。
 
+## 架构
+
+系统分为离线索引构建与在线检索生成两条链路，索引以本地文件持久化，评测模块与界面工作台直接复用同一套 `rag/` 管线。
+
+![RAG 智能检索系统架构与全链路数据流](docs/images/rag_architecture.png)
+
 ## 功能
 
 - RAG 管线：文档加载、分块、向量化、检索、重排、带引用生成、引用校验、评测；索引持久化为 `chunks.json`、`embeddings.npy`、`meta.json` 三个文件，启动时自动加载，不重复编码。
@@ -41,6 +47,20 @@ python -m streamlit run app.py
 - Embedding 模型实验室（Tab 4）：训练与评估监控、空间特征降维、模型预测。
 - 向量检索实验 (LCQMC)（Tab 5）：构建向量库（`.npy` 与 `.pkl` 缓存）、FAISS IVFFlat 倒排索引、PyTorch 与 FAISS 双轨检索耗时对比。
 
+### 界面截图
+
+RAG 智能问答（Tab 1，混合检索 + 词面重排 + 查询改写，展示带引用回答、引用校验与展开的 Top-K 证据表）：
+
+![RAG 智能问答界面](docs/images/tab1_rag_qa.png)
+
+知识库管理（Tab 2，展示数据源与分块配置、增量更新状态、索引指标与来源管理表）：
+
+![知识库管理界面](docs/images/tab2_kb_management.png)
+
+检索对比与评测（Tab 3，展示三路检索并排对比、增强策略评测指标、回答级评测与报告导出状态）：
+
+![检索对比与评测界面](docs/images/tab3_retrieval_eval.png)
+
 侧边栏三组设置：
 
 - `[RAG 检索设置]`：检索模式、Top-K、重排策略、MMR lambda、查询改写开关、索引向量器。
@@ -56,7 +76,7 @@ python -m streamlit run app.py
   - `citation.py`（引用校验）、`generator.py`（Prompt 与生成器）、`pipeline.py`（RAGPipeline）、`evaluation.py`（评测）。
 - `data.py`、`model.py`、`engine.py`、`train.py`：双塔 Embedding 的分词、模型、推理引擎与训练循环。
 - `data/`：`lcqmc_mini.csv`、`lcqmc_2w.csv`、`lcqmc_max.csv`、`rag_eval.json`（16 道评测题）、`rag_docs/rag_basics.md`（内置 RAG 知识文档）。
-- `docs/`：`v1` 至 `v5` 教学文档。
+- `docs/`：`v1` 至 `v5` 教学文档；`docs/images/` 存放 README 使用的架构图与界面截图。
 - `output/`：运行时生成的训练权重、索引与评测报告落盘目录（不入库）。
 - `tests/`：pytest 测试套件。
 - `.github/workflows/ci.yml`：轻量 CI 工作流，仅安装 `pytest`、`numpy`、`jieba` 运行 `rag/` 单元测试与 `compileall`。
