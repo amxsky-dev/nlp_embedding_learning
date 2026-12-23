@@ -1,0 +1,98 @@
+[
+  {
+    "question": "RAG 为什么能减少大模型的幻觉问题？",
+    "expected_sources": ["rag_basics.md"],
+    "expected_keywords": ["幻觉"],
+    "note": "考察 RAG 的动机：知识截止、幻觉、私有知识"
+  },
+  {
+    "question": "分块时 chunk size 和 overlap 应该怎么权衡？",
+    "expected_sources": ["rag_basics.md"],
+    "expected_keywords": ["overlap", "chunk size"],
+    "note": "考察分块策略与重叠的代价"
+  },
+  {
+    "question": "BM25 公式里的 k1 和 b 参数分别控制什么？",
+    "expected_sources": ["rag_basics.md"],
+    "expected_keywords": ["k1", "文档长度归一化"],
+    "note": "考察 BM25 的词频饱和与长度归一化"
+  },
+  {
+    "question": "RRF 倒数排名融合的公式是什么，k 一般取多少？",
+    "expected_sources": ["rag_basics.md"],
+    "expected_keywords": ["RRF", "60"],
+    "note": "考察混合检索的排名融合"
+  },
+  {
+    "question": "MMR 重排中 lambda 参数如何权衡相关性与多样性？",
+    "expected_sources": ["rag_basics.md"],
+    "expected_keywords": ["MMR", "lambda"],
+    "note": "考察最大边际相关性重排"
+  },
+  {
+    "question": "Hit@K、MRR、nDCG@K 这些检索评测指标分别衡量什么？",
+    "expected_sources": ["rag_basics.md"],
+    "expected_keywords": ["nDCG", "MRR"],
+    "note": "考察检索评测指标的定义"
+  },
+  {
+    "question": "FAISS 的 IndexFlatIP 为什么可以直接当作余弦相似度索引用？",
+    "expected_sources": ["rag_basics.md"],
+    "expected_keywords": ["IndexFlatIP", "内积"],
+    "note": "考察 L2 归一化后内积等于余弦"
+  },
+  {
+    "question": "FAISS 的 IVFFlat 倒排索引中 nlist 和 nprobe 应该怎么设置？",
+    "expected_sources": ["v3_retrieval_scale_and_advanced_training.md"],
+    "expected_keywords": ["nlist", "nprobe"],
+    "note": "考察倒排索引的聚类桶数与探测桶数"
+  },
+  {
+    "question": "RoBERTa 预训练双塔用 LoRA 微调后需要训练多少参数？",
+    "expected_sources": ["v2_pretrained_and_lora_tutorial.md"],
+    "expected_keywords": ["28,750", "LoRA"],
+    "note": "考察 LoRA 低秩适配的可训练参数量"
+  },
+  {
+    "question": "预训练模型微调时 Warmup 线性预热和余弦退火学习率是怎么配合的？",
+    "expected_sources": ["v3_retrieval_scale_and_advanced_training.md"],
+    "expected_keywords": ["Warmup", "余弦退火"],
+    "note": "考察学习率调度策略"
+  },
+  {
+    "question": "LSTM 双塔遇到梯度爆炸和表示坍塌时分别怎么解决？",
+    "expected_sources": ["v1_nlp_embedding_tutorial.md"],
+    "expected_keywords": ["梯度裁剪", "tanh"],
+    "note": "考察 LSTM 双塔的三个深坑"
+  },
+  {
+    "question": "SimpleCharTokenizer 是什么，lcqmc_mini 迷你集包含多少条样本？",
+    "expected_sources": ["v1_nlp_embedding_tutorial.md"],
+    "expected_keywords": ["SimpleCharTokenizer", "5000"],
+    "note": "考察字符级分词器与数据集规模"
+  },
+  {
+    "question": "查询改写中的多查询融合是如何提升召回率的？",
+    "expected_sources": ["v5_rag_advanced_iteration.md"],
+    "expected_keywords": ["多查询", "RRF"],
+    "note": "考察多查询 + RRF 融合的召回收益机制"
+  },
+  {
+    "question": "词面相关性重排 Lexical Reranker 的打分由哪些部分组成？",
+    "expected_sources": ["v5_rag_advanced_iteration.md"],
+    "expected_keywords": ["覆盖率", "标题/章节"],
+    "note": "考察词面重排的四个分量：覆盖率、标题/章节、短语、原始分归一化"
+  },
+  {
+    "question": "引用校验如何判断回答是否可溯源？",
+    "expected_sources": ["v5_rag_advanced_iteration.md"],
+    "expected_keywords": ["引用校验", "无效引用"],
+    "note": "考察引用校验的合法引用/无效引用/覆盖率"
+  },
+  {
+    "question": "增量索引在添加内容未变化的来源时会怎么做？",
+    "expected_sources": ["v5_rag_advanced_iteration.md"],
+    "expected_keywords": ["增量", "不会重复编码"],
+    "note": "考察增量索引按来源替换、未变化来源跳过编码"
+  }
+]

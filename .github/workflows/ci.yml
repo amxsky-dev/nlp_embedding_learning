@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rag-unit:
+    name: RAG 单元测试与语法检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装轻量测试依赖
+        run: python -m pip install --upgrade pip && pip install pytest numpy jieba
+
+      - name: 语法编译检查
+        run: python -m compileall -q rag app.py
+
+      - name: 运行 rag 单元测试
+        run: pytest tests -q --ignore=tests/test_app_helpers.py --ignore=tests/test_app_smoke.py
