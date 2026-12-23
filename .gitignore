@@ -1,9 +1,0 @@
-/implementation_plan.md.metadata.json
-/__pycache__
-.agents/
-/output
-/data/cache
-/.venv
-/.idea
-
-# git push origin main
